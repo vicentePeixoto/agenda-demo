@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<title>Agenda de família (demonstração)</title>
+<meta name="description" content="Agenda compartilhada de família: semana, datas marcadas, compromissos fixos e cópia para o WhatsApp. Demonstração com dados fictícios.">
+<meta property="og:title" content="Agenda de família (demonstração)"><meta property="og:description" content="Agenda compartilhada de família, com dados fictícios. Experimente criar, editar e excluir.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1b1212);--ink:light-dark(#211616,#fbeeea);--mut:light-dark(#6d5a58,#c3aaa5);--line:light-dark(#ecdcd8,#432e2c);--soft:light-dark(#fdf1ee,#291b1a);--red:light-dark(#cf2e24,#a8241c);--num:light-dark(#cf2e24,#ff8073);--sun:#ffd24a;--vi:#1d5fb8;--va:#a62c7c;--en:#1d7548;--fa:#5b4a48}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Archivo,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul{margin:0;padding:0}ul{list-style:none}
+.in{max-width:1240px;margin:auto;padding-inline:max(16px,4vw)}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px;border:0;border-radius:8px;padding:8px 16px;background:var(--soft);font-weight:600}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px;box-shadow:0 0 0 2px var(--ink)}
+header{background:var(--red);color:#fff;padding-block:22px 26px}
+header .in{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 36px;align-items:center}
+.top{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+h1{font-size:32px;font-weight:800;line-height:1.05;flex:1 1 200px}
+.top button{background:#fff;color:#211616}.top #copy{background:#0003;color:#fff}
+.leaf{text-align:center;font-weight:600}
+.leaf b{display:block;font-size:clamp(104px,17vw,184px);line-height:.88;font-weight:800;letter-spacing:-.05em}
+.leaf span{display:block;margin-top:8px}
+#hoje li{display:flex;gap:14px;padding:7px 0;font-size:20px;font-weight:600;line-height:1.25}
+#hoje li b{flex:0 0 62px;font-weight:800}
+#prox{margin-top:10px;padding-top:10px;border-top:1px solid #fff6}
+.off{text-decoration:line-through;opacity:.65}
+.bar{display:flex;flex-wrap:wrap;gap:10px 24px;padding-block:18px;justify-content:space-between}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{padding-inline:14px}
+.seg [aria-pressed=true]{background:var(--ink);color:var(--bg)}
+#msg{padding:12px 16px;background:var(--sun);color:#211616;border-radius:8px;margin-bottom:14px}
+.nav{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+h2{font-size:24px;font-weight:800;line-height:1.15}.nav h2{flex:1 1 130px}.nav button{padding-inline:11px}
+main{padding-bottom:90px}
+.day{display:grid;grid-template-columns:84px minmax(0,1fr);gap:16px;padding:14px 0;border-top:1px solid var(--line)}
+.dn{text-align:center;color:var(--mut);font-size:14px;line-height:1.2}
+.dn b{display:block;font-size:42px;line-height:1;font-weight:800;color:var(--num);letter-spacing:-.03em}
+.dn.t{background:var(--red);color:#fff;border-radius:8px;padding:8px 0;align-self:start}.dn.t b{color:#fff}
+.its{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:8px;align-content:start}
+.it{display:flex;gap:10px;align-items:center;text-align:left;width:100%;font-weight:500;padding:9px 12px;min-height:52px;line-height:1.25}
+.it:hover{background:var(--line)}
+.it .h{font-weight:800;flex:0 0 46px}.it .tx{flex:1;overflow-wrap:anywhere}
+.it small{display:block;font-size:14px;color:var(--mut)}
+.it.ev{background:var(--red);color:#fff}.it.ev small{color:#fff}
+.it.q{background:var(--sun);color:#211616}.it.q small{color:#211616}
+.w{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:600;color:#fff;font-style:normal}
+.no{color:var(--mut);align-self:center}
+.mon{margin-top:26px}.mon h3{font-size:20px;font-weight:800;margin-bottom:8px}
+#busca{width:min(100%,320px)}
+input,select,textarea{width:100%;min-height:44px;font-size:16px;padding:8px 12px;border:1px solid var(--mut);border-radius:8px;background:var(--bg)}
+.wk{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:26px 20px;margin-top:16px}
+.wk h3{font-size:20px;font-weight:800;border-bottom:3px solid var(--num);padding-bottom:6px;margin-bottom:8px}
+.wk .it{margin-bottom:8px}
+summary{min-height:44px;padding-top:10px;cursor:pointer;font-weight:600}details{margin-top:28px}
+dialog{border:0;border-radius:14px;padding:22px;width:min(94vw,480px);background:var(--bg);color:var(--ink);max-height:92dvh;overflow:auto}
+dialog::backdrop{background:#1b1212b0}
+form{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+form>*{grid-column:1/-1}form .hf{grid-column:auto}
+label{font-weight:600;font-size:15px}label input,label select,label textarea{margin-top:4px;font-weight:400}
+.ck{display:flex;align-items:center;gap:10px;min-height:44px}.ck input{width:22px;min-height:22px;height:22px;margin:0;accent-color:var(--red)}
+.act{display:flex;flex-wrap:wrap;gap:8px}.pri{background:var(--red);color:#fff;flex:1}
+#err{color:var(--num);font-weight:600}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);width:max-content;max-width:92vw;background:var(--ink);color:var(--bg);border-radius:10px;padding:8px 10px 8px 18px;display:flex;gap:12px;align-items:center;min-height:52px}
+#toast button{background:var(--sun);color:#211616}
+#demo{background:var(--sun);color:#211616;font-size:15px}#demo .in{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;justify-content:space-between;padding-block:6px}#demo span{flex:1 1 230px}#demo button{background:#211616;color:#fff}
+@media(max-width:600px){header .in{gap:16px 20px}.leaf b{font-size:84px}.leaf span{font-size:14px}#hoje li{font-size:17px;gap:8px}#hoje li b{flex-basis:50px}.day{grid-template-columns:60px minmax(0,1fr);gap:12px}.dn b{font-size:34px}.top button{flex:1}h1{flex-basis:100%}}
+</style></head><body>
+<div id="demo"><div class="in"><span><b>Demonstração.</b> Família e compromissos fictícios. O que você mudar fica só neste navegador.</span><button id="reset">Restaurar exemplos</button></div></div>
+<header><div class="in">
+ <div class="top"><h1>Nossa agenda</h1><button id="copy">Copiar para WhatsApp</button><button id="novo">Novo compromisso</button></div>
+ <div class="leaf"><b id="dnum"></b><span id="dsem"></span></div>
+ <div><ul id="hoje"><li>Carregando a agenda…</li></ul><p id="prox" hidden></p></div>
+</div></header>
+<main class="in">
+ <div class="bar"><div class="seg" id="views" role="group" aria-label="Visão"></div><div class="seg" id="pess" role="group" aria-label="Filtrar por pessoa"></div></div>
+ <p id="msg" role="status" hidden></p>
+ <label id="buscaL" hidden>Buscar nas datas<br><input id="busca" type="search" autocomplete="off"></label>
+ <div id="out"></div>
+</main>
+<dialog id="dlg" aria-labelledby="dt"><h2 id="dt"></h2>
+<form id="f">
+ <div class="seg" id="tipos" role="group" aria-label="Tipo"><button type="button" data-t="eventos">Data única</button><button type="button" data-t="fixos">Toda semana</button></div>
+ <label>O que é<input id="title" required maxlength="120" autocomplete="off"></label>
+ <label class="hf ue">Dia<input id="date" type="date"></label>
+ <label class="hf ue">Até (se durar mais dias)<input id="end" type="date"></label>
+ <label class="hf uf">Dia da semana<select id="day"></select></label>
+ <label class="hf">Horário<input id="time" type="time"></label>
+ <label class="hf">De quem<select id="who"></select></label>
+ <label class="ue ck"><input id="tent" type="checkbox">Ainda a confirmar</label>
+ <label>Observação<textarea id="note" rows="2" maxlength="500"></textarea></label>
+ <button type="button" id="skip" hidden></button>
+ <p id="err" role="alert" hidden></p>
+ <div class="act"><button class="pri" id="save">Salvar</button><button type="button" id="canc">Cancelar</button><button type="button" id="del">Excluir</button></div>
+</form></dialog>
+<dialog id="cp" aria-label="Texto da agenda"><h2>Copie o texto</h2><textarea id="cptx" rows="14" readonly style="margin:14px 0"></textarea><button id="cpx">Fechar</button></dialog>
+<div id="toast" role="status" hidden><span></span><button>Desfazer</button></div>
+<script>
+{
+const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const SEM=['','segunda','terça','quarta','quinta','sexta','sábado','domingo'],MES=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
+const cap=s=>s[0].toUpperCase()+s.slice(1),P={Rafael:['R','vi'],Marina:['M','va'],Theo:['T','en'],'Família':['F','fa']};
+const D=s=>{const[a,b,c]=s.split('-');return new Date(a,b-1,c,12)},iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const add=(s,n)=>{const d=D(s);d.setDate(d.getDate()+n);return iso(d)},wd=s=>D(s).getDay()||7,today=()=>iso(new Date()),dm=s=>s.slice(8)+'/'+s.slice(5,7);
+const okD=s=>/^\d{4}-\d\d-\d\d$/.test(s||''),last=e=>okD(e.end)&&e.end>e.date?e.end:e.date;
+let ev=[],fx=[],got={},db=null,view='semana',who='',off=0,ed=null,tipo='eventos',undo=null,tm,day0=today();
+try{const s=JSON.parse(localStorage.demoVisao||'{}');view=['semana','datas','fixos'].includes(s.view)?s.view:view;who=P[s.who]?s.who:''}catch{}
+const keep=()=>{try{localStorage.demoVisao=JSON.stringify({view,who})}catch{}};
+const vis=x=>!who||!x.who||x.who==='Família'||x.who===who;
+const byT=(a,b)=>(a.time||'').localeCompare(b.time||'')||String(a.title).localeCompare(String(b.title));
+const on=d=>[...ev.filter(e=>e.date<=d&&last(e)>=d).sort(byT).map(e=>({...e,c:'eventos',d})),...fx.filter(f=>+f.day===wd(d)).map(f=>({...f,c:'fixos',d,skip:!!f.skips?.[d]}))].sort(byT);
+const per=e=>last(e)===e.date?dm(e.date):(e.date.slice(0,7)===last(e).slice(0,7)?e.date.slice(8):dm(e.date))+'-'+dm(last(e));
+const disc=w=>P[w]?`<i class="w" style="background:var(--${P[w][1]})" title="${w}" aria-label="${w}">${P[w][0]}</i>`:'';
+const item=(x,lead)=>{const sub=[x.skip&&'Não vai ter neste dia',x.tent&&'A confirmar',x.c==='eventos'&&x.d&&last(x)!==x.date&&'De '+dm(x.date)+' a '+dm(last(x)),x.note].filter(Boolean).map(esc).join(' · ');
+ return `<button class="it ${x.c==='eventos'?(x.tent?'q':'ev'):''}" data-c="${x.c}" data-id="${esc(x.id)}" data-d="${x.d||''}">${lead??(x.time?`<span class="h">${esc(x.time)}</span>`:'')}<span class="tx"><span class="${x.skip?'off':''}">${esc(x.title)}</span>${sub?`<small>${sub}</small>`:''}</span>${disc(x.who)}</button>`};
+function seg(el,list,cur){el.innerHTML=list.map(([k,l])=>`<button data-k="${k}" aria-pressed="${k===cur}">${l}</button>`).join('')}
+function head(){const t=today(),d=D(t);$('dnum').textContent=d.getDate();$('dsem').textContent=cap(SEM[wd(t)])+', '+MES[d.getMonth()];
+ if(!(got.eventos&&got.fixos))return;
+ const l=on(t);$('hoje').innerHTML=l.length?l.map(x=>`<li class="${x.skip?'off':''}">${x.time?`<b>${esc(x.time)}</b>`:''}<span>${esc(x.title)}${x.tent?' (a confirmar)':''}</span></li>`).join(''):'<li>Nada marcado para hoje</li>';
+ const n=ev.filter(e=>e.date>t).sort((a,b)=>a.date.localeCompare(b.date)||byT(a,b))[0];$('prox').hidden=!n;
+ if(n)$('prox').textContent=`Próxima data: ${SEM[wd(n.date)]}, ${per(n)}, ${n.title}${n.tent?' (a confirmar)':''}`}
+function draw(){
+ seg($('views'),[['semana','Semana'],['datas','Datas'],['fixos','Fixos']],view);
+ seg($('pess'),[['','Todos'],...Object.keys(P).filter(p=>p!=='Família').map(p=>[p,p])],who);
+ head();$('buscaL').hidden=view!=='datas';
+ if(!(got.eventos&&got.fixos)){$('out').innerHTML='';return}
+ const a=document.activeElement,f=a?.dataset?.id&&$('out').contains(a)?[a.dataset.id,a.dataset.d]:a?.dataset?.n?[a.dataset.n]:null;let h='';
+ if(view==='semana'){const s=add(today(),off*7);h=`<div class="nav"><h2>${off?dm(s)+' a '+dm(add(s,6)):'Próximos 7 dias'}</h2><button data-n="-1" aria-label="7 dias antes">Anterior</button>${off?'<button data-n="0">Hoje</button>':''}<button data-n="1" aria-label="7 dias depois">Próxima</button></div>`;
+  for(let i=0;i<7;i++){const d=add(s,i),l=on(d).filter(vis);h+=`<section class="day"><div class="dn ${d===today()?'t':''}">${SEM[wd(d)]}<b>${+d.slice(8)}</b>${MES[+d.slice(5,7)-1].slice(0,3)}</div><div class="its">${l.map(x=>item(x)).join('')||'<span class="no">Livre</span>'}</div></section>`}}
+ else if(view==='datas'){const n=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase(),q=n($('busca').value.trim());
+  const l=ev.filter(vis).filter(e=>!q||n(e.title+' '+e.note).includes(q)).sort((a,b)=>a.date.localeCompare(b.date)||byT(a,b));
+  const grp=l=>{const m={};for(const e of l)(m[e.date.slice(0,7)]??=[]).push(e);return Object.entries(m).map(([k,v])=>`<section class="mon"><h3>${cap(MES[k.slice(5)-1])} ${k.slice(0,4)}</h3><div class="its">${v.map(e=>item({...e,c:'eventos'},`<span class="h" style="flex-basis:auto">${per(e)}<small>${SEM[wd(e.date)].slice(0,3)}${e.time?' '+esc(e.time):''}</small></span>`)).join('')}</div></section>`).join('')};
+  const t=today(),fut=l.filter(e=>last(e)>=t),pas=l.filter(e=>last(e)<t).reverse();
+  h=grp(fut)||`<p class="mon no">${q?'Nenhuma data encontrada.':'Nenhuma data marcada. Use “Novo compromisso” para criar a primeira.'}</p>`;
+  if(pas.length)h+=`<details ${q||$('out').querySelector('details')?.open?'open':''}><summary>Já passaram (${pas.length})</summary>${grp(pas)}</details>`}
+ else h='<h2>Compromissos fixos</h2><div class="wk">'+SEM.slice(1).map((s,i)=>{const l=fx.filter(x=>+x.day===i+1).filter(vis).sort(byT);return l.length||i<5?`<section><h3>${cap(s)}</h3>${l.map(x=>item({...x,c:'fixos'})).join('')||'<p class="no">Livre</p>'}</section>`:''}).join('')+'</div>';
+ $('out').innerHTML=h;
+ if(f)[...$('out').querySelectorAll('button')].find(b=>f.length===1?b.dataset.n===f[0]:b.dataset.id===f[0]&&b.dataset.d===f[1])?.focus({preventScroll:true})}
+const say=(t)=>{$('msg').hidden=!t;$('msg').textContent=t||''};
+const why=e=>({400:'Algum campo não foi aceito. Confira e tente de novo.',401:'Sua sessão terminou. Recarregue a página para entrar de novo.',403:'Sua sessão terminou. Recarregue a página para entrar de novo.',404:'Este compromisso já foi excluído.'})[e?.status]||'Não foi possível salvar agora. Confira a conexão e tente de novo.';
+function toast(t,u){clearTimeout(tm);undo=u;$('toast').firstChild.textContent=t;$('toast').lastChild.hidden=!u;$('toast').hidden=false;tm=setTimeout(()=>$('toast').hidden=true,u?8000:3500)}
+const F=['title','date','end','day','time','who','note'];
+function setTipo(t){tipo=t;for(const b of $('tipos').children)b.setAttribute('aria-pressed',b.dataset.t===t);document.querySelectorAll('.ue').forEach(e=>e.hidden=t!=='eventos');document.querySelectorAll('.uf').forEach(e=>e.hidden=t!=='fixos');$('date').required=t==='eventos'}
+function open(x,vals){ed=x;const v=vals||{date:today(),day:wd(today()),who:who,...x?.o};for(const k of F)$(k).value=v[k]??'';$('tent').checked=!!v.tent;
+ $('dt').textContent=x?'Editar compromisso':'Novo compromisso';$('tipos').hidden=!!x;setTipo(vals?.tipo||x?.c||(view==='fixos'?'fixos':'eventos'));$('del').hidden=!x;$('err').hidden=true;$('save').disabled=false;
+ const s=x?.c==='fixos'&&x.d;$('skip').hidden=!s;if(s)$('skip').textContent=x.o.skips?.[x.d]?`Vai ter em ${dm(x.d)}, sim`:`Não vai ter em ${dm(x.d)}`;
+ $('dlg').showModal();if(!x&&!vals)$('title').focus()}
+const vals=()=>{const v={tipo,tent:$('tent').checked};for(const k of F)v[k]=$(k).value;return v};
+const fail=t=>{$('err').textContent=t;$('err').hidden=false;$('save').disabled=false};
+$('f').onsubmit=async e=>{e.preventDefault();if($('save').disabled)return;const v=vals(),t=v.title.trim();if(!t)return fail('Escreva o que é o compromisso.');
+ if(tipo==='eventos'&&v.end&&v.end<v.date)return fail('A data final vem antes do dia de início.');
+ if(tipo==='eventos'&&(v.end||v.date)<add(today(),-30))return fail('Datas que terminaram há mais de 30 dias são apagadas da agenda. Confira o ano.');
+ if(!db)return fail('A agenda ainda não conectou. Aguarde um instante e tente de novo.');
+ const o={title:t,time:v.time,who:v.who,note:v.note.trim(),...(tipo==='eventos'?{date:v.date,end:v.end>v.date?v.end:'',tent:v.tent}:{day:+v.day})};
+ $('save').disabled=true;const me=ed;
+ try{if(me)await db.doc(me.c+'/'+me.id).update(o);else await db.collection(tipo).add(o);$('dlg').close();
+  if(!me||ed===me)toast('Salvo')}catch(e){fail(why(e))}};
+$('del').onclick=async()=>{if(!db)return;const{c,id,o}=ed,r=db.doc(c+'/'+id);try{await r.delete();$('dlg').close();toast('Excluído: '+o.title,()=>r.set(o))}catch(e){fail(why(e))}};
+$('skip').onclick=async()=>{if(!db)return;const{c,id,d,o}=ed,r=db.doc(c+'/'+id),n=!o.skips?.[d];try{await r.update({skips:{[d]:n}});$('dlg').close();toast(n?`Cancelado só em ${dm(d)}`:`De volta em ${dm(d)}`,()=>r.update({skips:{[d]:!n}}))}catch(e){fail(why(e))}};
+$('toast').lastChild.onclick=async()=>{const u=undo;undo=null;$('toast').hidden=true;try{await u?.()}catch(e){toast(why(e))}};
+$('canc').onclick=()=>$('dlg').close();$('novo').onclick=()=>open(null);$('tipos').onclick=e=>e.target.dataset.t&&setTipo(e.target.dataset.t);
+$('views').onclick=e=>{const k=e.target.dataset.k;if(k){view=k;keep();draw();[...$('views').children].find(b=>b.dataset.k===k).focus()}};
+$('pess').onclick=e=>{const k=e.target.dataset.k;if(k!=null){who=k;keep();draw();[...$('pess').children].find(b=>b.dataset.k===k).focus()}};
+$('busca').oninput=draw;
+$('out').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.n){const n=+b.dataset.n;off=n?off+n:0;return draw()}
+ const{c,id,d}=b.dataset,x=(c==='fixos'?fx:ev).find(x=>x.id===id);if(x){const{id:_,...o}=x;open({c,id,d,o})}};
+const hs=t=>t?t.endsWith(':00')?+t.slice(0,2)+'hs':t:'';
+function texto(){const t=today();let s='*AGENDA*',m='';for(const e of ev.filter(e=>last(e)>=t).sort((a,b)=>a.date.localeCompare(b.date)||byT(a,b))){const k=MES[e.date.slice(5,7)-1].toUpperCase();if(k!==m){s+=`\n\n*${k}*`;m=k}s+=`\n* ${per(e)} — ${e.title}${e.time?` (${hs(e.time)})`:''}${e.tent?' (a confirmar)':''}`}
+ s+='\n\n*COMPROMISSOS FIXOS*';for(let i=1;i<8;i++){const l=fx.filter(x=>+x.day===i).sort(byT);if(l.length)s+=`\n\n*${SEM[i].toUpperCase()}*`+l.map(x=>`\n* ${x.time?x.time+' — ':''}${x.title}`).join('')}return s}
+$('copy').onclick=async()=>{if(!(got.eventos&&got.fixos))return toast('A agenda ainda está carregando');const s=texto();try{await navigator.clipboard.writeText(s);toast('Agenda copiada. É só colar no WhatsApp.')}catch{$('cptx').value=s;$('cp').showModal();$('cptx').select()}};
+$('cpx').onclick=()=>$('cp').close();
+$('day').innerHTML=SEM.slice(1).map((s,i)=>`<option value="${i+1}">${cap(s)}</option>`).join('');
+$('who').innerHTML='<option value="">Não definido</option>'+Object.keys(P).map(p=>`<option>${p}</option>`).join('');
+const roll=()=>{if(today()!==day0){day0=today();draw()}};setInterval(roll,60000);document.addEventListener('visibilitychange',roll);
+draw();
+// Demonstração: no lugar da API e do banco, os dados ficam no navegador de cada visitante.
+const CH='demoItens';let mem=null;
+function exemplos(){const t=today(),n=x=>add(t,x),e=(x,time,title,who,o)=>({c:'eventos',title,date:n(x),end:'',time,who,note:'',tent:false,...o}),f=(day,time,title,who)=>({c:'fixos',title,day,time,who,note:'',skips:{}});
+ return[e(-6,'09:00','Vacina do Theo','Theo'),e(1,'14:30','Dentista Marina','Marina',{note:'Levar os exames'}),e(3,'','Almoço na casa dos avós','Família',{tent:true}),e(9,'18:30','Reunião da escola','Theo'),e(20,'','Viagem para a praia','Família',{end:n(24)}),e(33,'16:00','Aniversário da Júlia','Família'),e(48,'','Show no parque','Rafael',{tent:true}),
+ f(1,'07:00','Corrida Rafael','Rafael'),f(1,'18:00','Judô Theo','Theo'),f(2,'08:30','Yoga Marina','Marina'),f(2,'19:30','Curso de italiano','Marina'),f(3,'18:00','Judô Theo','Theo'),f(3,'20:00','Ensaio da banda','Rafael'),f(4,'08:30','Yoga Marina','Marina'),f(4,'15:00','Música Theo','Theo'),f(5,'07:00','Corrida Rafael','Rafael'),f(5,'19:30','Noite da pizza','Família'),f(6,'09:00','Feira do bairro','Família')].map((x,i)=>({...x,id:'ex'+i}))}
+function abrir(){let l=null;try{const s=JSON.parse(localStorage.getItem(CH));if(Array.isArray(s))l=s}catch{}
+ l??=mem??exemplos();const lim=add(today(),-31);return l.filter(x=>x.c!=='eventos'||okD(x.date)&&last(x)>=lim)}
+function gravar(l){mem=l;try{localStorage.setItem(CH,JSON.stringify(l))}catch{}}
+function ler(){const l=abrir();ev=l.filter(x=>x.c==='eventos');fx=l.filter(x=>x.c==='fixos');got={eventos:1,fixos:1};draw()}
+const doc=(c,id)=>{const g=async fn=>{const l=abrir(),i=l.findIndex(x=>x.c===c&&x.id===id);fn(l,i);gravar(l);ler()};return{
+ set:o=>g((l,i)=>{const n={...o,c,id};i<0?l.push(n):l[i]=n}),
+ update:o=>g((l,i)=>{if(i<0)throw{status:404};l[i]={...l[i],...o,...(o.skips?{skips:{...l[i].skips,...o.skips}}:{})}}),
+ delete:()=>g((l,i)=>{if(i>=0)l.splice(i,1)})}};
+db={doc:p=>doc(...p.split('/')),collection:c=>({add:o=>doc(c,'n'+Date.now().toString(36)+Math.random().toString(36).slice(2,8)).set(o)})};
+$('reset').onclick=()=>{const antes=abrir();gravar(exemplos());off=0;ler();toast('Exemplos restaurados',async()=>{gravar(antes);ler()})};
+gravar(abrir());ler();addEventListener('storage',e=>{if(e.key===CH)ler()});
+}
+</script></body></html>
