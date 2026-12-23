@@ -1,6 +1,8 @@
 # Agenda de família (demonstração)
 
 Agenda compartilhada para um casal ou uma família, criada para substituir a lista que circulava pelo WhatsApp.
+**[Abrir a demonstração](https://red-beach-01e3ead10.5.azurestaticapps.net)**
+
 **Nesta demonstração, todas as pessoas e compromissos são fictícios.**
 
 ![Agenda no computador](imagens/computador.png)
